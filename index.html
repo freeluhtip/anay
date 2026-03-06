@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ANAY ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --rose: #e8536a;
+  --blush: #f9c9d0;
+  --cream: #fff8f5;
+  --deep: #2a1a1f;
+  --gold: #d4a96a;
+}
+
+body {
+  background: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Soft background texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(232,83,106,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(212,169,106,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(249,201,208,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floating hearts background */
+#hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.float-heart {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-110vh) rotate(30deg) scale(1.2); opacity: 0; }
+}
+
+/* Main container */
+#app {
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Title */
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 700;
+  color: var(--deep);
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1;
+  position: relative;
+  z-index: 3;
+  margin-bottom: 0.3em;
+}
+
+.title .heart {
+  color: var(--rose);
+  display: inline-block;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.25); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.18); }
+  56%       { transform: scale(1); }
+}
+
+/* Photo frame */
+#frame-wrapper {
+  position: relative;
+  width: min(60vw, 420px);
+  aspect-ratio: 4/5;
+}
+
+/* Decorative corners */
+#frame-wrapper::before,
+#frame-wrapper::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 5;
+  pointer-events: none;
+}
+#frame-wrapper::before {
+  top: -8px; left: -8px;
+  border-width: 3px 0 0 3px;
+}
+#frame-wrapper::after {
+  bottom: -8px; right: -8px;
+  border-width: 0 3px 3px 0;
+}
+
+.corner-tr, .corner-bl {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 5;
+  pointer-events: none;
+}
+.corner-tr { top: -8px; right: -8px; border-width: 3px 3px 0 0; }
+.corner-bl { bottom: -8px; left: -8px; border-width: 0 0 3px 3px; }
+
+/* Photo display */
+#photo-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 30px rgba(42,26,31,0.18),
+    0 0 0 1px rgba(212,169,106,0.25),
+    inset 0 0 60px rgba(232,83,106,0.04);
+}
+
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1.04);
+}
+
+.photo-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.photo-slide.exit {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Hint text */
+.hint {
+  margin-top: 1.4em;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+  color: rgba(42,26,31,0.45);
+  letter-spacing: 0.12em;
+  text-align: center;
+  animation: fadeHint 3s ease-in-out infinite alternate;
+}
+
+@keyframes fadeHint {
+  from { opacity: 0.35; }
+  to   { opacity: 0.75; }
+}
+
+/* Dots indicator */
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 1em;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(42,26,31,0.2);
+  transition: all 0.4s ease;
+}
+
+.dot.active {
+  background: var(--rose);
+  transform: scale(1.4);
+}
+
+/* Click ripple */
+.ripple {
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,83,106,0.3) 0%, transparent 70%);
+  pointer-events: none;
+  transform: scale(0);
+  animation: rippleOut 0.7s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes rippleOut {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* Burst hearts on click */
+.burst-heart {
+  position: fixed;
+  font-size: 1.4rem;
+  pointer-events: none;
+  z-index: 20;
+  animation: burst 0.9s ease-out forwards;
+}
+
+@keyframes burst {
+  0%   { transform: translate(0,0) scale(0.5) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<div id="app">
+  <h1 class="title">ANAY <span class="heart">❤️</span></h1>
+
+  <div id="frame-wrapper">
+    <div class="corner-tr"></div>
+    <div class="corner-bl"></div>
+    <div id="photo-container"></div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <p class="hint">tap anywhere to see more ✦</p>
+</div>
+
+<script>
+  const photos = [
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVANBx9ZYolAI4AQigFanWxMrDR7xNdTMSelQmgFxSnBKTKpRVUhuwVzA7666GROTivc6jMLjFhoS-b8KZ_2PxAQTuCfTAaZG91tAZm_0mWcmSqAylzvrgjsDkJOUGbm1vkEH8q-VZsNPIJM4SzHaZs1Znn7Zcsl_UvX?key=ZfCEyq3qQL2W_Df0Gzl0Rw",
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVB7Qn-wTAlNAaENYwsg8UeJhB3wOtE6BXQQivAp6y8FqpUT0fbNg050NJiUUcdUZrVeF-LTza6EwLpCfCuD5RFm1vFHvGDh1c9G0U4QqRiL0UIBDp79CHrPF29BJQfcRXJJKSKYeddrrQL3rRywLiWsyN4iV9hrAnMmpA?key=ZfCEyq3qQL2W_Df0Gzl0Rw",
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVB0qQfpyJFoTIIcwPim_SA9g_Z_XrK7ieQuRI59XcMKx_Tt2Kp_AeIP8ZpVGAlS-S8bEVPIAMMe8eX0nHQaxDvrGcf1Yxp8ttEILiCtzZSxWZ7H9CIw0KbuViXCz1LLmI2nbdqEN6kEmVnW3MVL_wAZImDTRILgEeS7?key=ZfCEyq3qQL2W_Df0Gzl0Rw",
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVC9KhSx1h0PLFjxmvr2iP7xBQ96aP6oZa8meWiNMWgbNbcCIzghu5kGbpcd9bqGjVgYTMgcRA3npV96QiCHQ-PaRqIFsst2wgbcYDfQcvYplvlGAlgWKY2k1dZxXfqccX9utHHquJlSUXHOJbw7A1kE3JTROX1etBxahQ?key=ZfCEyq3qQL2W_Df0Gzl0Rw"
+  ];
+
+  let current = 0;
+  const container = document.getElementById('photo-container');
+  const dotsEl = document.getElementById('dots');
+
+  // Build slides
+  photos.forEach((url, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'photo-slide' + (i === 0 ? ' active' : '');
+    slide.style.backgroundImage = `url(${url})`;
+    container.appendChild(slide);
+  });
+
+  // Build dots
+  photos.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsEl.appendChild(dot);
+  });
+
+  function goNext(x, y) {
+    const slides = container.querySelectorAll('.photo-slide');
+    const dots = dotsEl.querySelectorAll('.dot');
+
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    dots[current].classList.remove('active');
+
+    setTimeout(() => slides[current].classList.remove('exit'), 700);
+
+    current = (current + 1) % photos.length;
+
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+
+    spawnRipple(x, y);
+    spawnHearts(x, y);
+  }
+
+  function spawnRipple(x, y) {
+    const r = document.createElement('div');
+    r.className = 'ripple';
+    const size = Math.max(window.innerWidth, window.innerHeight) * 1.5;
+    r.style.cssText = `width:${size}px;height:${size}px;left:${x - size/2}px;top:${y - size/2}px`;
+    document.body.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  }
+
+  function spawnHearts(x, y) {
+    const symbols = ['❤️','💕','💗','💖','✨','🌸'];
+    for (let i = 0; i < 8; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      const angle = (Math.PI * 2 / 8) * i + (Math.random() * 0.4 - 0.2);
+      const dist = 60 + Math.random() * 80;
+      h.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      h.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+      h.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+      h.style.left = x + 'px';
+      h.style.top  = y + 'px';
+      h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      h.style.animationDelay = `${Math.random() * 0.15}s`;
+      document.body.appendChild(h);
+      h.addEventListener('animationend', () => h.remove());
+    }
+  }
+
+  document.body.addEventListener('click', e => {
+    goNext(e.clientX, e.clientY);
+  });
+
+  // Floating background hearts
+  const bg = document.getElementById('hearts-bg');
+  const heartSymbols = ['❤️','💕','💗','🌸','✨','💖'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    h.style.left = `${Math.random() * 100}%`;
+    h.style.animationDuration = `${6 + Math.random() * 10}s`;
+    h.style.animationDelay = `${Math.random() * 12}s`;
+    h.style.fontSize = `${0.8 + Math.random() * 1.2}rem`;
+    bg.appendChild(h);
+  }
+</script>
+
+</body>
+</html>
