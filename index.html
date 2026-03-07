@@ -406,14 +406,15 @@ body::before {
 
   // ⚠️  REPLACE THE VALUES BELOW WITH YOUR OWN FIREBASE CONFIG  ⚠️
   const firebaseConfig = {
-    apiKey:            "PASTE_YOUR_apiKey_HERE",
-    authDomain:        "PASTE_YOUR_authDomain_HERE",
-    databaseURL:       "PASTE_YOUR_databaseURL_HERE",   // looks like https://your-app-default-rtdb.firebaseio.com
-    projectId:         "PASTE_YOUR_projectId_HERE",
-    storageBucket:     "PASTE_YOUR_storageBucket_HERE",
-    messagingSenderId: "PASTE_YOUR_messagingSenderId_HERE",
-    appId:             "PASTE_YOUR_appId_HERE"
-  };
+  apiKey:            "AIzaSy...",
+  authDomain:        "anay-vote.firebaseapp.com",
+  databaseURL:       "https://anay-vote-default-rtdb.firebaseio.com",
+  projectId:         "anay-vote",
+  storageBucket:     "anay-vote.appspot.com",
+  messagingSenderId: "1234567890",
+  appId:             "1:1234...:web:abc123"
+};
+
 
   const app = initializeApp(firebaseConfig);
   const db  = getDatabase(app);
