@@ -1,607 +1,564 @@
-<html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANAY ❤️</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
- 
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANAY ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
 :root {
-  --rose: #d93f58;
-  --blush: #f9c9d0;
-  --cream: #fff8f5;
-  --deep: #2a1a1f;
-  --gold: #d4a96a;
-  --yes-color: #d93f58;
-  --no-color: #a0aec0;
+  --rose: #d93f58;
+  --cream: #fff8f5;
+  --deep: #2a1a1f;
+  --gold: #d4a96a;
+  --yes-color: #d93f58;
+  --no-color: #a0aec0;
 }
- 
+
 body {
-  background: var(--cream);
-  font-family: 'Cormorant Garamond', serif;
-  overflow: hidden;
-  height: 100vh;
-  width: 100vw;
-  user-select: none;
+  background: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
 }
- 
+
 body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(217,63,88,0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(212,169,106,0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(249,201,208,0.15) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(217,63,88,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(212,169,106,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(249,201,208,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
- 
+
 #hearts-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
 }
- 
+
 .float-heart {
-  position: absolute;
-  opacity: 0;
-  animation: floatUp linear infinite;
+  position: absolute;
+  opacity: 0;
+  animation: floatUp linear infinite;
 }
- 
+
 @keyframes floatUp {
-  0%   { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
-  10%  { opacity: 0.4; }
-  90%  { opacity: 0.2; }
-  100% { transform: translateY(-110vh) rotate(30deg) scale(1.2); opacity: 0; }
+  0%   { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-110vh) rotate(30deg) scale(1.2); opacity: 0; }
 }
- 
+
 #app {
-  position: relative;
-  z-index: 2;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  z-index: 2;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
- 
+
 .title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 6vw, 4.5rem);
-  font-weight: 700;
-  color: var(--deep);
-  letter-spacing: 0.08em;
-  text-align: center;
-  line-height: 1;
-  margin-bottom: 0.5em;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--deep);
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 0.5em;
 }
- 
+
 .title .heart {
-  color: var(--rose);
-  display: inline-block;
-  animation: heartbeat 1.6s ease-in-out infinite;
+  color: var(--rose);
+  display: inline-block;
+  animation: heartbeat 1.6s ease-in-out infinite;
 }
- 
+
 @keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  14%       { transform: scale(1.25); }
-  28%       { transform: scale(1); }
-  42%       { transform: scale(1.18); }
-  56%       { transform: scale(1); }
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.25); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.18); }
+  56%       { transform: scale(1); }
 }
- 
+
 .layout {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
 }
- 
-/* ── Photo ── */
+
 #frame-wrapper {
-  position: relative;
-  width: min(42vw, 300px);
-  aspect-ratio: 4/5;
-  flex-shrink: 0;
-  cursor: pointer;
+  position: relative;
+  width: min(42vw, 300px);
+  aspect-ratio: 4/5;
+  flex-shrink: 0;
+  cursor: pointer;
 }
- 
+
 #frame-wrapper::before, #frame-wrapper::after {
-  content: '';
-  position: absolute;
-  width: 34px; height: 34px;
-  border-color: var(--gold);
-  border-style: solid;
-  z-index: 5;
-  pointer-events: none;
+  content: '';
+  position: absolute;
+  width: 34px; height: 34px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 5;
+  pointer-events: none;
 }
 #frame-wrapper::before { top: -7px; left: -7px; border-width: 3px 0 0 3px; }
-#frame-wrapper::after  { bottom: -7px; right: -7px; border-width: 0 3px 3px 0; }
- 
+#frame-wrapper::after  { bottom: -7px; right: -7px; border-width: 0 3px 3px 0; }
+
 .corner-tr, .corner-bl {
-  position: absolute;
-  width: 34px; height: 34px;
-  border-color: var(--gold);
-  border-style: solid;
-  z-index: 5;
-  pointer-events: none;
+  position: absolute;
+  width: 34px; height: 34px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 5;
+  pointer-events: none;
 }
 .corner-tr { top: -7px; right: -7px; border-width: 3px 3px 0 0; }
 .corner-bl { bottom: -7px; left: -7px; border-width: 0 0 3px 3px; }
- 
+
 #photo-container {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 4px 30px rgba(42,26,31,0.18), 0 0 0 1px rgba(212,169,106,0.25);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 30px rgba(42,26,31,0.18), 0 0 0 1px rgba(212,169,106,0.25);
 }
- 
+
 .photo-slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center top;
-  opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
-  transform: scale(1.04);
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  transform: scale(1.04);
 }
- 
 .photo-slide.active { opacity: 1; transform: scale(1); }
-.photo-slide.exit   { opacity: 0; transform: scale(0.97); }
- 
+.photo-slide.exit   { opacity: 0; transform: scale(0.97); }
+
 .dots {
-  display: flex;
-  gap: 7px;
-  margin-top: 0.7em;
-  justify-content: center;
+  display: flex;
+  gap: 7px;
+  margin-top: 0.7em;
+  justify-content: center;
 }
- 
+
 .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: rgba(42,26,31,0.2);
-  transition: all 0.4s ease;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(42,26,31,0.2);
+  transition: all 0.4s ease;
 }
 .dot.active { background: var(--rose); transform: scale(1.4); }
- 
+
 .hint {
-  margin-top: 0.45em;
-  font-style: italic;
-  font-size: clamp(0.7rem, 1.6vw, 0.88rem);
-  color: rgba(42,26,31,0.38);
-  letter-spacing: 0.1em;
-  text-align: center;
-  animation: fadeHint 3s ease-in-out infinite alternate;
+  margin-top: 0.45em;
+  font-style: italic;
+  font-size: clamp(0.7rem, 1.6vw, 0.88rem);
+  color: rgba(42,26,31,0.38);
+  letter-spacing: 0.1em;
+  text-align: center;
+  animation: fadeHint 3s ease-in-out infinite alternate;
 }
- 
+
 @keyframes fadeHint {
-  from { opacity: 0.3; }
-  to   { opacity: 0.7; }
+  from { opacity: 0.3; }
+  to   { opacity: 0.7; }
 }
- 
-/* ── Vote Panel ── */
+
 .vote-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  width: min(36vw, 240px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(36vw, 240px);
 }
- 
+
 .vote-question {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: clamp(1.05rem, 2.6vw, 1.55rem);
-  color: var(--deep);
-  text-align: center;
-  line-height: 1.3;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.6vw, 1.55rem);
+  color: var(--deep);
+  text-align: center;
+  line-height: 1.3;
 }
- 
+
 .vote-buttons {
-  display: flex;
-  gap: 0.7rem;
-  width: 100%;
+  display: flex;
+  gap: 0.7rem;
+  width: 100%;
 }
- 
+
 .vote-btn {
-  flex: 1;
-  padding: 0.65em 0;
-  border: none;
-  border-radius: 50px;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, filter 0.2s;
-  letter-spacing: 0.04em;
+  flex: 1;
+  padding: 0.65em 0;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.2s;
+  letter-spacing: 0.04em;
 }
- 
-.vote-btn:hover:not(:disabled)  { transform: translateY(-2px); }
+
+.vote-btn:hover:not(:disabled)  { transform: translateY(-2px); }
 .vote-btn:active:not(:disabled) { transform: scale(0.96); }
- 
-/* Yes — vivid, never washed out */
+
 .vote-btn.yes {
-  background: var(--rose);
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(217,63,88,0.45);
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(217,63,88,0.45);
 }
 .vote-btn.yes:hover:not(:disabled) {
-  box-shadow: 0 6px 22px rgba(217,63,88,0.55);
+  box-shadow: 0 6px 22px rgba(217,63,88,0.55);
 }
- 
-/* No — clean outline style */
 .vote-btn.no {
-  background: white;
-  color: var(--deep);
-  border: 2px solid rgba(42,26,31,0.14);
-  box-shadow: 0 2px 10px rgba(42,26,31,0.08);
+  background: white;
+  color: var(--deep);
+  border: 2px solid rgba(42,26,31,0.14);
+  box-shadow: 0 2px 10px rgba(42,26,31,0.08);
 }
- 
-/* After voting: dim whichever was NOT chosen, keep chosen vivid */
-.vote-btn:disabled.chosen {
-  opacity: 1;
-  cursor: default;
-}
-.vote-btn:disabled.not-chosen {
-  opacity: 0.3;
-  cursor: default;
-  filter: grayscale(0.4);
-}
- 
+
+.vote-btn:disabled.chosen    { opacity: 1; cursor: default; }
+.vote-btn:disabled.not-chosen { opacity: 0.3; cursor: default; filter: grayscale(0.4); }
+
 .results {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
- 
+
 .result-row {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
- 
+
 .result-label {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(0.72rem, 1.5vw, 0.9rem);
-  font-weight: 700;
-  width: 26px;
-  text-align: right;
-  flex-shrink: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.72rem, 1.5vw, 0.9rem);
+  font-weight: 700;
+  width: 26px;
+  text-align: right;
+  flex-shrink: 0;
 }
 .result-label.yes { color: var(--yes-color); }
-.result-label.no  { color: var(--no-color); }
- 
+.result-label.no  { color: var(--no-color); }
+
 .bar-track {
-  flex: 1;
-  height: 9px;
-  border-radius: 9px;
-  background: rgba(42,26,31,0.08);
-  overflow: hidden;
+  flex: 1;
+  height: 9px;
+  border-radius: 9px;
+  background: rgba(42,26,31,0.08);
+  overflow: hidden;
 }
- 
+
 .bar-fill {
-  height: 100%;
-  border-radius: 9px;
-  transition: width 0.85s cubic-bezier(0.4,0,0.2,1);
-  width: 0%;
+  height: 100%;
+  border-radius: 9px;
+  transition: width 0.85s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
 }
 .bar-fill.yes { background: linear-gradient(90deg, #d93f58, #f06b80); }
-.bar-fill.no  { background: linear-gradient(90deg, #a0aec0, #cbd5e0); }
- 
+.bar-fill.no  { background: linear-gradient(90deg, #a0aec0, #cbd5e0); }
+
 .result-pct {
-  font-size: clamp(0.68rem, 1.4vw, 0.85rem);
-  color: rgba(42,26,31,0.45);
-  width: 30px;
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.68rem, 1.4vw, 0.85rem);
+  color: rgba(42,26,31,0.45);
+  width: 30px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
- 
+
 .vote-count {
-  font-style: italic;
-  font-size: clamp(0.68rem, 1.5vw, 0.85rem);
-  color: rgba(42,26,31,0.32);
-  text-align: center;
-  letter-spacing: 0.04em;
+  font-style: italic;
+  font-size: clamp(0.68rem, 1.5vw, 0.85rem);
+  color: rgba(42,26,31,0.32);
+  text-align: center;
+  letter-spacing: 0.04em;
 }
- 
+
 .voted-msg {
-  font-style: italic;
-  font-size: clamp(0.75rem, 1.6vw, 0.92rem);
-  color: var(--rose);
-  text-align: center;
-  min-height: 1.2em;
-  opacity: 0;
-  transition: opacity 0.6s;
-  letter-spacing: 0.04em;
+  font-style: italic;
+  font-size: clamp(0.75rem, 1.6vw, 0.92rem);
+  color: var(--rose);
+  text-align: center;
+  min-height: 1.2em;
+  opacity: 0;
+  transition: opacity 0.6s;
+  letter-spacing: 0.04em;
 }
 .voted-msg.show { opacity: 1; }
- 
-/* Error banner */
+
 .error-banner {
-  display: none;
-  font-style: italic;
-  font-size: clamp(0.65rem, 1.4vw, 0.8rem);
-  color: #c0392b;
-  text-align: center;
-  background: rgba(192,57,43,0.08);
-  border: 1px solid rgba(192,57,43,0.2);
-  border-radius: 6px;
-  padding: 0.4em 0.7em;
+  display: none;
+  font-style: italic;
+  font-size: clamp(0.65rem, 1.4vw, 0.8rem);
+  color: #c0392b;
+  text-align: center;
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: 6px;
+  padding: 0.4em 0.7em;
 }
 .error-banner.show { display: block; }
- 
-/* Effects */
+
 .ripple {
-  position: fixed;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(217,63,88,0.22) 0%, transparent 70%);
-  pointer-events: none;
-  transform: scale(0);
-  animation: rippleOut 0.7s ease-out forwards;
-  z-index: 10;
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,63,88,0.22) 0%, transparent 70%);
+  pointer-events: none;
+  transform: scale(0);
+  animation: rippleOut 0.7s ease-out forwards;
+  z-index: 10;
 }
 @keyframes rippleOut { to { transform: scale(1); opacity: 0; } }
- 
+
 .burst-heart {
-  position: fixed;
-  pointer-events: none;
-  z-index: 20;
-  animation: burst 0.9s ease-out forwards;
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  animation: burst 0.9s ease-out forwards;
 }
 @keyframes burst {
-  0%   { transform: translate(0,0) scale(0.5) rotate(0deg); opacity: 1; }
-  100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+  0%   { transform: translate(0,0) scale(0.5) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); opacity: 0; }
 }
- 
-  </style>
+```
+
+  </style>
 </head>
 <body>
- 
-<div id="hearts-bg"><div class="float-heart" style="left: 8.257153%; animation-duration: 13.299101s; animation-delay: 6.564283s; font-size: 1.688868rem;">❤️</div><div class="float-heart" style="left: 76.052731%; animation-duration: 12.407244s; animation-delay: 3.823249s; font-size: 1.590923rem;">❤️</div><div class="float-heart" style="left: 39.020992%; animation-duration: 12.226094s; animation-delay: 2.547182s; font-size: 1.578051rem;">❤️</div><div class="float-heart" style="left: 21.812954%; animation-duration: 16.140348s; animation-delay: 7.408126s; font-size: 1.529117rem;">💕</div><div class="float-heart" style="left: 37.277625%; animation-duration: 13.61647s; animation-delay: 10.046728s; font-size: 1.828466rem;">💕</div><div class="float-heart" style="left: 96.832955%; animation-duration: 8.738811s; animation-delay: 2.263696s; font-size: 0.821996rem;">💕</div><div class="float-heart" style="left: 73.547911%; animation-duration: 8.931594s; animation-delay: 5.510316s; font-size: 1.749509rem;">💗</div><div class="float-heart" style="left: 33.043148%; animation-duration: 11.262123s; animation-delay: 13.626851s; font-size: 1.08717rem;">💗</div><div class="float-heart" style="left: 79.737425%; animation-duration: 13.185232s; animation-delay: 10.811604s; font-size: 1.634417rem;">💗</div><div class="float-heart" style="left: 87.882708%; animation-duration: 14.722922s; animation-delay: 11.205816s; font-size: 0.873365rem;">🌸</div><div class="float-heart" style="left: 68.965591%; animation-duration: 15.158416s; animation-delay: 3.450019s; font-size: 1.715532rem;">🌸</div><div class="float-heart" style="left: 13.563662%; animation-duration: 10.384426s; animation-delay: 10.694923s; font-size: 1.85702rem;">🌸</div><div class="float-heart" style="left: 17.809392%; animation-duration: 7.616106s; animation-delay: 12.860224s; font-size: 1.410937rem;">✨</div><div class="float-heart" style="left: 55.806462%; animation-duration: 11.176642s; animation-delay: 6.805125s; font-size: 1.371319rem;">✨</div><div class="float-heart" style="left: 76.791666%; animation-duration: 13.749969s; animation-delay: 10.567026s; font-size: 1.370799rem;">✨</div><div class="float-heart" style="left: 56.114067%; animation-duration: 14.405404s; animation-delay: 8.161107s; font-size: 1.701221rem;">💖</div><div class="float-heart" style="left: 79.363131%; animation-duration: 14.250895s; animation-delay: 12.58042s; font-size: 1.159035rem;">💖</div><div class="float-heart" style="left: 38.923473%; animation-duration: 15.936505s; animation-delay: 11.270873s; font-size: 1.728073rem;">💖</div></div>
- 
+
+<div id="hearts-bg"></div>
+
 <div id="app">
-  <h1 class="title">ANAY <span class="heart">❤️</span></h1>
- 
-  <div class="layout">
- 
-<!-- Photo -->
+  <h1 class="title">ANAY <span class="heart">❤️</span></h1>
+
+  <div class="layout">
+
+```
 <div>
-  <div id="frame-wrapper">
-    <div class="corner-tr"></div>
-    <div class="corner-bl"></div>
-    <div id="photo-container"><div class="photo-slide exit" style="background-image: url("https://lh7-rt.googleusercontent.com/formsz/AN7BsVDg3QBG3ojZV7D7uViXTureO9Xc0w4bj-oTl-bRzaG_7e7Iz88WQ_y07GvsSh_O6kvZCic3dkg9qT3RBZWij-pHbXFIzPc_ky7WY__KgGBxduj9LphdievW3rYwwq7DAVkZ3j0NIEIXJ8lD58KH5iu8UBpr7Ii2KajX?key=0DF00HVBAyI3AfHVOfRUSA");"></div><div class="photo-slide exit" style="background-image: url("https://lh7-rt.googleusercontent.com/formsz/AN7BsVBpQ2z4LTgTUcYQqtpzVV2M281Sz1qv1fNbUGZi8zEoZ5njouqYNkicwr9o9nUAZZDgGkvQOrHYoYyzjOIe-lEQYygH6k0swiSUFt83UX3_Z7BAAyeFr5vk7VzhuRlaeSxZIhzEENORMImjWiF42ptKhKbub22F9GMb8Q?key=0DF00HVBAyI3AfHVOfRUSA");"></div><div class="photo-slide active" style="background-image: url("https://lh7-rt.googleusercontent.com/formsz/AN7BsVB0qQfpyJFoTIIcwPim_SA9g_Z_XrK7ieQuRI59XcMKx_Tt2Kp_AeIP8ZpVGAlS-S8bEVPIAMMe8eX0nHQaxDvrGcf1Yxp8ttEILiCtzZSxWZ7H9CIw0KbuViXCz1LLmI2nbdqEN6kEmVnW3MVL_wAZImDTRILgEeS7?key=ZfCEyq3qQL2W_Df0Gzl0Rw");"></div><div class="photo-slide exit" style="background-image: url("https://lh7-rt.googleusercontent.com/formsz/AN7BsVCPwS71uay0iAW9-lyjEuvijrDrAu9zABTjcmEx78O-cPyr8kUjrJ-UE1AToQudGkINw7gepQdPiHSjPrft5y-L1VNNeXor3J7j9AlcFTZI8XKLFp1dA1AlFgLtT5hRIlg91zsSXJiscGIAXsOXngY1qFRpwyXJq1IxIw?key=0DF00HVBAyI3AfHVOfRUSA");"></div></div>
-  </div>
-  <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
-  <p class="hint">tap photo to see more ✦</p>
+  <div id="frame-wrapper">
+    <div class="corner-tr"></div>
+    <div class="corner-bl"></div>
+    <div id="photo-container"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <p class="hint">tap photo to see more ✦</p>
 </div>
- 
-<!-- Vote -->
+
 <div class="vote-panel">
-  <p class="vote-question">Is he tuff? </p>
- 
-  <div class="vote-buttons">
-    <button class="vote-btn yes chosen" id="btn-yes" onclick="castVote('yes')" disabled="">Yes ❤️</button>
-    <button class="vote-btn no not-chosen" id="btn-no" onclick="castVote('no')" disabled="">No 🙈</button>
-  </div>
- 
-  <div class="results">
-    <div class="result-row">
-      <span class="result-label yes">Yes</span>
-      <div class="bar-track"><div class="bar-fill yes" id="bar-yes" style="width: 100%;"></div></div>
-      <span class="result-pct" id="pct-yes">100%</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label no">No</span>
-      <div class="bar-track"><div class="bar-fill no" id="bar-no" style="width: 0%;"></div></div>
-      <span class="result-pct" id="pct-no">0%</span>
-    </div>
-  </div>
- 
-  <p class="vote-count" id="vote-count">2 votes total</p>
-  <p class="voted-msg show" id="voted-msg">you said YES! 💕</p>
-  <p class="error-banner" id="error-banner"></p>
+  <p class="vote-question">Is he tuff? 💪</p>
+  <div class="vote-buttons">
+    <button class="vote-btn yes" id="btn-yes" onclick="castVote('yes')">Yes ❤️</button>
+    <button class="vote-btn no"  id="btn-no"  onclick="castVote('no')">No 🙈</button>
+  </div>
+  <div class="results">
+    <div class="result-row">
+      <span class="result-label yes">Yes</span>
+      <div class="bar-track"><div class="bar-fill yes" id="bar-yes"></div></div>
+      <span class="result-pct" id="pct-yes">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label no">No</span>
+      <div class="bar-track"><div class="bar-fill no" id="bar-no"></div></div>
+      <span class="result-pct" id="pct-no">—</span>
+    </div>
+  </div>
+  <p class="vote-count" id="vote-count">loading votes…</p>
+  <p class="voted-msg" id="voted-msg"></p>
+  <p class="error-banner" id="error-banner"></p>
 </div>
- 
-  </div>
+```
+
+  </div>
 </div>
- 
-<!-- ═══════════════════════════════════════════════════════════════
-     FIREBASE
-     Replace the 7 placeholder values below with your real config
-     from: Firebase Console → ⚙️ Project Settings → Your apps → </>
-     ═══════════════════════════════════════════════════════════════ -->
- 
+
 <script type="module">
-  import { initializeApp }                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getDatabase, ref, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
- 
-const firebaseConfig = {
-  apiKey: "AIzaSyD7K6uPabYwaq8CbBmOMk7SfqwZ5qGj0x0",
-  authDomain: "anay-bd655.firebaseapp.com",
-  databaseURL: "https://anay-bd655-default-rtdb.firebaseio.com",
-  projectId: "anay-bd655",
-  storageBucket: "anay-bd655.firebasestorage.app",
-  messagingSenderId: "804131627660",
-  appId: "1:804131627660:web:a91d9a175f78891eb291a9",
-  measurementId: "G-Z725Z1X2RM"
-};
- 
-  function showError(msg) {
-    const el = document.getElementById('error-banner');
-    el.textContent = msg;
-    el.classList.add('show');
-    document.getElementById('vote-count').textContent = '';
-  }
- 
-  // Detect un-filled placeholder config
-  if (firebaseConfig.apiKey.startsWith('PASTE_')) {
-    showError('⚠️ Firebase not connected — paste your config keys above');
-  } else {
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db  = getDatabase(app);
- 
-      onValue(ref(db, 'votes'), (snap) => {
-        const data  = snap.val() || { yes: 0, no: 0 };
-        const yes   = data.yes || 0;
-        const no    = data.no  || 0;
-        const total = yes + no;
- 
-        const yesPct = total ? Math.round((yes / total) * 100) : 0;
-        const noPct  = total ? 100 - yesPct : 0;
- 
-        document.getElementById('bar-yes').style.width = yesPct + '%';
-        document.getElementById('bar-no').style.width  = noPct  + '%';
-        document.getElementById('pct-yes').textContent = total ? yesPct + '%' : '—';
-        document.getElementById('pct-no').textContent  = total ? noPct  + '%' : '—';
-        document.getElementById('vote-count').textContent =
-          total === 0 ? 'no votes yet — be the first! ✨'
-          : total === 1 ? '1 vote total'
-          : `${total} votes total`;
-      }, (err) => {
-        showError('⚠️ DB error: ' + err.message);
-      });
- 
-      window.castVote = function(choice) {
-        if (localStorage.getItem('anay_voted')) return;
-        runTransaction(ref(db, 'votes/' + choice), (n) => (n || 0) + 1);
-        localStorage.setItem('anay_voted', choice);
-        lockButtons(choice);
-      };
- 
-    } catch(e) {
-      showError('⚠️ Firebase init failed: ' + e.message);
-    }
-  }
- 
-  function lockButtons(choice) {
-    const btnYes = document.getElementById('btn-yes');
-    const btnNo  = document.getElementById('btn-no');
-    btnYes.disabled = true;
-    btnNo.disabled  = true;
- 
-    // Highlight chosen, dim the other
-    if (choice === 'yes') {
-      btnYes.classList.add('chosen');
-      btnNo.classList.add('not-chosen');
-    } else if (choice === 'no') {
-      btnNo.classList.add('chosen');
-      btnYes.classList.add('not-chosen');
-    } else {
-      // page reload — already voted
-      const stored = localStorage.getItem('anay_voted');
-      if (stored === 'yes') { btnYes.classList.add('chosen'); btnNo.classList.add('not-chosen'); }
-      else                  { btnNo.classList.add('chosen');  btnYes.classList.add('not-chosen'); }
-    }
- 
-    const msg = document.getElementById('voted-msg');
-    const stored = choice || localStorage.getItem('anay_voted');
-    msg.textContent = stored === 'yes' ? 'you said YES! 💕' : 'fair enough 😄';
-    msg.classList.add('show');
-  }
- 
-  window.lockButtons = lockButtons;
- 
-  if (localStorage.getItem('anay_voted')) lockButtons(null);
+  import { initializeApp }                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey:            "AIzaSyD7K6uPabYwaq8CbBmOMk7SfqwZ5qGj0x0",
+    authDomain:        "anay-bd655.firebaseapp.com",
+    databaseURL:       "https://anay-bd655-default-rtdb.firebaseio.com",
+    projectId:         "anay-bd655",
+    storageBucket:     "anay-bd655.firebasestorage.app",
+    messagingSenderId: "804131627660",
+    appId:             "1:804131627660:web:a91d9a175f78891eb291a9"
+  };
+
+  function showError(msg) {
+    const el = document.getElementById('error-banner');
+    el.textContent = msg;
+    el.classList.add('show');
+    document.getElementById('vote-count').textContent = '';
+  }
+
+  function lockButtons(choice) {
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo  = document.getElementById('btn-no');
+    btnYes.disabled = true;
+    btnNo.disabled  = true;
+    const voted = choice || localStorage.getItem('anay_voted');
+    if (voted === 'yes') {
+      btnYes.classList.add('chosen');
+      btnNo.classList.add('not-chosen');
+    } else {
+      btnNo.classList.add('chosen');
+      btnYes.classList.add('not-chosen');
+    }
+    const msg = document.getElementById('voted-msg');
+    msg.textContent = voted === 'yes' ? 'you said YES! 💕' : 'fair enough 😄';
+    msg.classList.add('show');
+  }
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    const db  = getDatabase(app);
+
+    onValue(ref(db, 'votes'), (snap) => {
+      const data  = snap.val() || { yes: 0, no: 0 };
+      const yes   = data.yes || 0;
+      const no    = data.no  || 0;
+      const total = yes + no;
+      const yesPct = total ? Math.round((yes / total) * 100) : 0;
+      const noPct  = total ? 100 - yesPct : 0;
+
+      document.getElementById('bar-yes').style.width  = yesPct + '%';
+      document.getElementById('bar-no').style.width   = noPct  + '%';
+      document.getElementById('pct-yes').textContent  = total ? yesPct + '%' : '—';
+      document.getElementById('pct-no').textContent   = total ? noPct  + '%' : '—';
+      document.getElementById('vote-count').textContent =
+        total === 0 ? 'no votes yet — be the first! ✨'
+        : total === 1 ? '1 vote total'
+        : `${total} votes total`;
+    }, (err) => showError('⚠️ DB error: ' + err.message));
+
+    window.castVote = function(choice) {
+      if (localStorage.getItem('anay_voted')) return;
+      runTransaction(ref(db, 'votes/' + choice), (n) => (n || 0) + 1);
+      localStorage.setItem('anay_voted', choice);
+      lockButtons(choice);
+    };
+
+  } catch(e) {
+    showError('⚠️ Firebase init failed: ' + e.message);
+  }
+
+  if (localStorage.getItem('anay_voted')) lockButtons(null);
 </script>
- 
-<!-- ═══════════════════════════════════════════════
-     PHOTO SLIDESHOW + EFFECTS
-     ═══════════════════════════════════════════════ -->
- 
+
 <script>
-  const photos = [
-    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVDg3QBG3ojZV7D7uViXTureO9Xc0w4bj-oTl-bRzaG_7e7Iz88WQ_y07GvsSh_O6kvZCic3dkg9qT3RBZWij-pHbXFIzPc_ky7WY__KgGBxduj9LphdievW3rYwwq7DAVkZ3j0NIEIXJ8lD58KH5iu8UBpr7Ii2KajX?key=0DF00HVBAyI3AfHVOfRUSA",
-    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVBpQ2z4LTgTUcYQqtpzVV2M281Sz1qv1fNbUGZi8zEoZ5njouqYNkicwr9o9nUAZZDgGkvQOrHYoYyzjOIe-lEQYygH6k0swiSUFt83UX3_Z7BAAyeFr5vk7VzhuRlaeSxZIhzEENORMImjWiF42ptKhKbub22F9GMb8Q?key=0DF00HVBAyI3AfHVOfRUSA",
-    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVB0qQfpyJFoTIIcwPim_SA9g_Z_XrK7ieQuRI59XcMKx_Tt2Kp_AeIP8ZpVGAlS-S8bEVPIAMMe8eX0nHQaxDvrGcf1Yxp8ttEILiCtzZSxWZ7H9CIw0KbuViXCz1LLmI2nbdqEN6kEmVnW3MVL_wAZImDTRILgEeS7?key=ZfCEyq3qQL2W_Df0Gzl0Rw",
-    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVCPwS71uay0iAW9-lyjEuvijrDrAu9zABTjcmEx78O-cPyr8kUjrJ-UE1AToQudGkINw7gepQdPiHSjPrft5y-L1VNNeXor3J7j9AlcFTZI8XKLFp1dA1AlFgLtT5hRIlg91zsSXJiscGIAXsOXngY1qFRpwyXJq1IxIw?key=0DF00HVBAyI3AfHVOfRUSA"
-  ];
- 
-  let current = 0;
-  const container = document.getElementById('photo-container');
-  const dotsEl    = document.getElementById('dots');
- 
-  photos.forEach((url, i) => {
-    const s = document.createElement('div');
-    s.className = 'photo-slide' + (i === 0 ? ' active' : '');
-    s.style.backgroundImage = `url(${url})`;
-    container.appendChild(s);
-  });
- 
-  photos.forEach((_, i) => {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    dotsEl.appendChild(d);
-  });
- 
-  function goNext(x, y) {
-    const slides = container.querySelectorAll('.photo-slide');
-    const dots   = dotsEl.querySelectorAll('.dot');
-    slides[current].classList.remove('active');
-    slides[current].classList.add('exit');
-    dots[current].classList.remove('active');
-    setTimeout(() => slides[current].classList.remove('exit'), 700);
-    current = (current + 1) % photos.length;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
-    spawnRipple(x, y);
-    spawnHearts(x, y);
-  }
- 
-  document.getElementById('photo-container').addEventListener('click', e => {
-    goNext(e.clientX, e.clientY);
-    e.stopPropagation();
-  });
- 
-  function spawnRipple(x, y) {
-    const r = document.createElement('div');
-    r.className = 'ripple';
-    const size = Math.max(window.innerWidth, window.innerHeight) * 1.5;
-    r.style.cssText = `width:${size}px;height:${size}px;left:${x-size/2}px;top:${y-size/2}px`;
-    document.body.appendChild(r);
-    r.addEventListener('animationend', () => r.remove());
-  }
- 
-  function spawnHearts(x, y) {
-    const symbols = ['❤️','💕','💗','💖','✨','🌸'];
-    for (let i = 0; i < 8; i++) {
-      const h = document.createElement('div');
-      h.className = 'burst-heart';
-      const angle = (Math.PI * 2 / 8) * i + (Math.random() * 0.4 - 0.2);
-      const dist  = 55 + Math.random() * 75;
-      h.style.setProperty('--tx',  `${Math.cos(angle)*dist}px`);
-      h.style.setProperty('--ty',  `${Math.sin(angle)*dist}px`);
-      h.style.setProperty('--rot', `${(Math.random()-0.5)*60}deg`);
-      h.style.left = x + 'px';
-      h.style.top  = y + 'px';
-      h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
-      h.style.animationDelay = `${Math.random()*0.15}s`;
-      document.body.appendChild(h);
-      h.addEventListener('animationend', () => h.remove());
-    }
-  }
- 
-  const bg = document.getElementById('hearts-bg');
-  ['❤️','💕','💗','🌸','✨','💖'].forEach(sym => {
-    for (let j = 0; j < 3; j++) {
-      const h = document.createElement('div');
-      h.className = 'float-heart';
-      h.textContent = sym;
-      h.style.left = `${Math.random()*100}%`;
-      h.style.animationDuration = `${7 + Math.random()*10}s`;
-      h.style.animationDelay    = `${Math.random()*14}s`;
-      h.style.fontSize = `${0.8 + Math.random()*1.1}rem`;
-      bg.appendChild(h);
-    }
-  });
+  const photos = [
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVDg3QBG3ojZV7D7uViXTureO9Xc0w4bj-oTl-bRzaG_7e7Iz88WQ_y07GvsSh_O6kvZCic3dkg9qT3RBZWij-pHbXFIzPc_ky7WY__KgGBxduj9LphdievW3rYwwq7DAVkZ3j0NIEIXJ8lD58KH5iu8UBpr7Ii2KajX?key=0DF00HVBAyI3AfHVOfRUSA",
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVBpQ2z4LTgTUcYQqtpzVV2M281Sz1qv1fNbUGZi8zEoZ5njouqYNkicwr9o9nUAZZDgGkvQOrHYoYyzjOIe-lEQYygH6k0swiSUFt83UX3_Z7BAAyeFr5vk7VzhuRlaeSxZIhzEENORMImjWiF42ptKhKbub22F9GMb8Q?key=0DF00HVBAyI3AfHVOfRUSA",
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVB0qQfpyJFoTIIcwPim_SA9g_Z_XrK7ieQuRI59XcMKx_Tt2Kp_AeIP8ZpVGAlS-S8bEVPIAMMe8eX0nHQaxDvrGcf1Yxp8ttEILiCtzZSxWZ7H9CIw0KbuViXCz1LLmI2nbdqEN6kEmVnW3MVL_wAZImDTRILgEeS7?key=ZfCEyq3qQL2W_Df0Gzl0Rw",
+    "https://lh7-rt.googleusercontent.com/formsz/AN7BsVCPwS71uay0iAW9-lyjEuvijrDrAu9zABTjcmEx78O-cPyr8kUjrJ-UE1AToQudGkINw7gepQdPiHSjPrft5y-L1VNNeXor3J7j9AlcFTZI8XKLFp1dA1AlFgLtT5hRIlg91zsSXJiscGIAXsOXngY1qFRpwyXJq1IxIw?key=0DF00HVBAyI3AfHVOfRUSA"
+  ];
+
+  let current = 0;
+  const container = document.getElementById('photo-container');
+  const dotsEl    = document.getElementById('dots');
+
+  // Clear any existing children before building
+  container.innerHTML = '';
+  dotsEl.innerHTML    = '';
+
+  photos.forEach((url, i) => {
+    const s = document.createElement('div');
+    s.className = 'photo-slide' + (i === 0 ? ' active' : '');
+    s.style.backgroundImage = `url(${url})`;
+    container.appendChild(s);
+
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsEl.appendChild(d);
+  });
+
+  function goNext(x, y) {
+    const slides = container.querySelectorAll('.photo-slide');
+    const dots   = dotsEl.querySelectorAll('.dot');
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    dots[current].classList.remove('active');
+    setTimeout(() => slides[current].classList.remove('exit'), 700);
+    current = (current + 1) % photos.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    spawnRipple(x, y);
+    spawnHearts(x, y);
+  }
+
+  document.getElementById('photo-container').addEventListener('click', e => {
+    goNext(e.clientX, e.clientY);
+    e.stopPropagation();
+  });
+
+  function spawnRipple(x, y) {
+    const r    = document.createElement('div');
+    r.className = 'ripple';
+    const size  = Math.max(window.innerWidth, window.innerHeight) * 1.5;
+    r.style.cssText = `width:${size}px;height:${size}px;left:${x - size/2}px;top:${y - size/2}px`;
+    document.body.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  }
+
+  function spawnHearts(x, y) {
+    const symbols = ['❤️','💕','💗','💖','✨','🌸'];
+    for (let i = 0; i < 8; i++) {
+      const h     = document.createElement('div');
+      h.className = 'burst-heart';
+      const angle = (Math.PI * 2 / 8) * i + (Math.random() * 0.4 - 0.2);
+      const dist  = 55 + Math.random() * 75;
+      h.style.setProperty('--tx',  `${Math.cos(angle) * dist}px`);
+      h.style.setProperty('--ty',  `${Math.sin(angle) * dist}px`);
+      h.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+      h.style.left          = x + 'px';
+      h.style.top           = y + 'px';
+      h.textContent         = symbols[Math.floor(Math.random() * symbols.length)];
+      h.style.animationDelay = `${Math.random() * 0.15}s`;
+      document.body.appendChild(h);
+      h.addEventListener('animationend', () => h.remove());
+    }
+  }
+
+  const bg = document.getElementById('hearts-bg');
+  ['❤️','💕','💗','🌸','✨','💖'].forEach(sym => {
+    for (let j = 0; j < 3; j++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = sym;
+      h.style.left             = `${Math.random() * 100}%`;
+      h.style.animationDuration = `${7 + Math.random() * 10}s`;
+      h.style.animationDelay   = `${Math.random() * 14}s`;
+      h.style.fontSize         = `${0.8 + Math.random() * 1.1}rem`;
+      bg.appendChild(h);
+    }
+  });
 </script>
- 
- 
-</body></html>
+
+</body>
+</html>
